@@ -7,7 +7,9 @@ use App\Models\Article;
 
 class ArticleController extends Controller
 {
-    
+    public function __construct(private Article $article)
+    {
+    }
 
     public function articleForm(){
         return view('articles/article-form');
@@ -34,7 +36,7 @@ class ArticleController extends Controller
         }
 
         // 3️⃣ Save service to database (only store image filename)
-        Article::create([
+        $this->article->newQuery()->create([
             'title' => $validated['name'],
             'description' => $validated['description'] ?? '',
             'image_path' => $imageName ?? '', // only filename

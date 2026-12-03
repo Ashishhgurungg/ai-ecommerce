@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use App\Models\Event;
-use App\Models\EVentRegistration;
+use App\Models\EventRegistration;
 
 class EventController extends Controller
 {
@@ -60,8 +61,8 @@ class EventController extends Controller
         $event = Event::findOrFail($id);
 
         // Delete associated image file if it exists
-        if ($event->image_path && file_exists(storage_path('app/public/events/' . $event->image_path))) {
-            unlink(storage_path('app/public/events/' . $event->image_path));
+        if ($event->image_path && Storage::disk('public')->exists('events/' . $event->image_path)) {
+            Storage::disk('public')->delete('events/' . $event->image_path);
         }
 
         // Delete the event record from the database
@@ -134,8 +135,8 @@ class EventController extends Controller
         // 2️⃣ Handle image upload if a new image is provided
         if ($request->hasFile('image')) {
             // Delete old image if it exists
-            if ($event->image_path && file_exists(storage_path('app/public/events/' . $event->image_path))) {
-                unlink(storage_path('app/public/events/' . $event->image_path));
+            if ($event->image_path && Storage::disk('public')->exists('events/' . $event->image_path)) {
+                Storage::disk('public')->delete('events/' . $event->image_path);
             }
 
             // Store new image
